@@ -1,0 +1,6 @@
+packages: {}
+images: []
+notes:
+  - "Landing page only. Form submissions are simulated with UI states."
+  - "Animations use pure CSS via Tailwind classes and custom keyframes in index.css"
+  - "No external API calls are made, all data is hardcoded for the showcase."
