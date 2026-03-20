@@ -8,6 +8,7 @@ const projects = [
     tags: ["React", "Next.js", "Stripe"],
     image: "https://images.unsplash.com/photo-1661956602116-aa6865609028?auto=format&fit=crop&q=80&w=800",
     gradient: "from-cyan-500 to-blue-600",
+    link: null,
   },
   {
     id: 2,
@@ -15,6 +16,7 @@ const projects = [
     tags: ["UI/UX", "Branding", "Figma"],
     image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800",
     gradient: "from-purple-500 to-pink-600",
+    link: null,
   },
   {
     id: 3,
@@ -22,6 +24,15 @@ const projects = [
     tags: ["React", "TypeScript", "Tailwind"],
     image: "https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&q=80&w=800",
     gradient: "from-primary to-secondary",
+    link: null,
+  },
+  {
+    id: 4,
+    title: "Gastronomy Reimagined",
+    tags: ["React", "Tailwind CSS", "Luxury Design", "Vite"],
+    image: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80&auto=format&fit=crop",
+    gradient: "from-amber-600 to-yellow-500",
+    link: "https://replit.com/@djordjemilos/Gastronomy-Reimagined",
   },
 ];
 
@@ -40,7 +51,7 @@ export default function Portfolio() {
           </button>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {projects.map((project, index) => (
             <motion.div
               key={project.id}
@@ -75,9 +86,20 @@ export default function Portfolio() {
                 <h4 className="text-2xl font-display font-bold text-foreground mb-4">{project.title}</h4>
                 
                 <div className="mt-auto pt-6">
-                  <button className="flex items-center gap-2 text-sm font-bold font-sans text-muted-foreground group-hover:text-primary transition-colors">
-                    View Project <ArrowUpRight className="w-4 h-4" />
-                  </button>
+                  {project.link ? (
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 text-sm font-bold font-sans text-primary hover:text-white transition-colors"
+                    >
+                      View Live Project <ArrowUpRight className="w-4 h-4" />
+                    </a>
+                  ) : (
+                    <button className="flex items-center gap-2 text-sm font-bold font-sans text-muted-foreground group-hover:text-primary transition-colors">
+                      View Project <ArrowUpRight className="w-4 h-4" />
+                    </button>
+                  )}
                 </div>
               </div>
             </motion.div>
