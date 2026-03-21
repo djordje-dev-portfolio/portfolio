@@ -6,6 +6,9 @@ import Home from "@/pages/Home";
 import EcommercePage from "@/pages/EcommercePage";
 import RebrandPage from "@/pages/RebrandPage";
 import SaasPage from "@/pages/SaasPage";
+import EcommerceCms from "@/pages/EcommerceCms";
+import RebrandCms from "@/pages/RebrandCms";
+import SaasCms from "@/pages/SaasCms";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient();
@@ -15,8 +18,11 @@ function Router() {
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/ecommerce" component={EcommercePage} />
+      <Route path="/ecommerce/cms" component={EcommerceCms} />
       <Route path="/rebrand" component={RebrandPage} />
+      <Route path="/rebrand/cms" component={RebrandCms} />
       <Route path="/saas" component={SaasPage} />
+      <Route path="/saas/cms" component={SaasCms} />
       <Route component={NotFound} />
     </Switch>
   );

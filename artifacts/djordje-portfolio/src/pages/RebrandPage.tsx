@@ -25,9 +25,14 @@ export default function RebrandPage() {
           <ArrowLeft className="w-4 h-4" /> Back to Portfolio
         </button>
         <span className="text-xl font-black tracking-widest text-white">FORMA<span className="text-violet-400">STUDIO</span></span>
-        <button className="border border-violet-500/50 hover:bg-violet-500/10 text-violet-400 font-bold px-4 py-2 rounded-full text-sm transition-colors">
-          Start Project
-        </button>
+        <div className="flex items-center gap-3">
+          <button onClick={() => navigate("/rebrand/cms")} className="text-xs text-white/40 hover:text-violet-400 border border-white/10 hover:border-violet-500/30 px-3 py-2 rounded-full transition-colors font-medium">
+            Admin CMS
+          </button>
+          <button className="border border-violet-500/50 hover:bg-violet-500/10 text-violet-400 font-bold px-4 py-2 rounded-full text-sm transition-colors">
+            Start Project
+          </button>
+        </div>
       </nav>
 
       {/* Hero */}
