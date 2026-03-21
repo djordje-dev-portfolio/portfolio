@@ -127,7 +127,10 @@ export default function AboutPage() {
             </div>
 
             <div className="flex gap-4">
-              <button onClick={() => navigate("/")} className="flex items-center gap-2 bg-cyan-500 hover:bg-cyan-400 text-black font-black px-6 py-3 rounded-full transition-all hover:scale-105 text-sm">
+              <button
+                onClick={() => document.querySelector("#my-work")?.scrollIntoView({ behavior: "smooth" })}
+                className="flex items-center gap-2 bg-cyan-500 hover:bg-cyan-400 text-black font-black px-6 py-3 rounded-full transition-all hover:scale-105 text-sm"
+              >
                 See My Work <ArrowUpRight className="w-4 h-4" />
               </button>
               <button onClick={() => { navigate("/"); setTimeout(() => document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" }), 300); }} className="flex items-center gap-2 border border-white/20 hover:border-cyan-500/50 text-white px-6 py-3 rounded-full transition-all text-sm">
@@ -248,11 +251,11 @@ export default function AboutPage() {
       </section>
 
       {/* ── RELATED PROJECTS ─────────────────────────────── */}
-      <section className="py-24 px-6 border-t border-white/10">
+      <section id="my-work" className="py-24 px-6 border-t border-white/10">
         <div className="max-w-7xl mx-auto">
           <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} className="mb-16">
             <h2 className="text-4xl md:text-5xl font-black mb-4">RELATED <span className="text-transparent" style={{ WebkitTextStroke: "2px #00d4ff" }}>PROJECTS</span></h2>
-            <p className="text-white/40">A few things I've built recently</p>
+            <p className="text-white/40">A few things I've built recently — click to open the full project</p>
           </motion.div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {relatedProjects.map((p, i) => (
@@ -262,25 +265,27 @@ export default function AboutPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.15 }}
-                onClick={() => navigate(p.link)}
-                className="group cursor-pointer rounded-2xl overflow-hidden border border-white/10 hover:border-cyan-500/40 transition-all duration-300 hover:-translate-y-1 bg-white/5"
+                className="group rounded-2xl overflow-hidden border border-white/10 hover:border-cyan-500/40 transition-all duration-300 hover:-translate-y-1 bg-white/5 flex flex-col"
               >
                 <div className={`h-1.5 w-full bg-gradient-to-r ${p.color}`} />
                 <div className="relative h-44 overflow-hidden">
                   <img src={p.img} alt={p.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                  <div className="absolute inset-0 bg-[#050a14]/40 group-hover:bg-[#050a14]/20 transition-colors" />
+                  <div className="absolute inset-0 bg-[#050a14]/40 group-hover:bg-[#050a14]/10 transition-colors" />
                 </div>
-                <div className="p-6">
+                <div className="p-6 flex flex-col flex-grow">
                   <div className="flex flex-wrap gap-2 mb-3">
                     {p.tags.map(tag => (
                       <span key={tag} className="px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 text-xs font-bold">{tag}</span>
                     ))}
                   </div>
                   <h3 className="font-black text-lg mb-2">{p.title}</h3>
-                  <p className="text-white/50 text-sm mb-4">{p.desc}</p>
-                  <div className="flex items-center gap-1 text-cyan-400 text-xs font-bold group-hover:gap-2 transition-all">
-                    View Project <ArrowUpRight className="w-3 h-3" />
-                  </div>
+                  <p className="text-white/50 text-sm mb-6 flex-grow">{p.desc}</p>
+                  <button
+                    onClick={() => navigate(p.link)}
+                    className={`w-full py-3 rounded-xl bg-gradient-to-r ${p.color} text-white font-black text-sm flex items-center justify-center gap-2 hover:opacity-90 transition-opacity`}
+                  >
+                    View Project <ArrowUpRight className="w-4 h-4" />
+                  </button>
                 </div>
               </motion.div>
             ))}
