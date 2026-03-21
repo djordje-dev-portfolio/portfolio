@@ -32,7 +32,7 @@ const projects = [
     tags: ["React", "Tailwind CSS", "Luxury Design", "Vite"],
     image: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80&auto=format&fit=crop",
     gradient: "from-amber-600 to-yellow-500",
-    link: "https://replit.com/@djordjemilos/Gastronomy-Reimagined",
+    link: "/",
   },
 ];
 
