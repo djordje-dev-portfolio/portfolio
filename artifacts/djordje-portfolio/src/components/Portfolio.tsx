@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
+import { useLocation } from "wouter";
 
 const projects = [
   {
@@ -8,7 +9,8 @@ const projects = [
     tags: ["React", "Next.js", "Stripe"],
     image: "https://images.unsplash.com/photo-1661956602116-aa6865609028?auto=format&fit=crop&q=80&w=800",
     gradient: "from-cyan-500 to-blue-600",
-    link: null,
+    link: "/ecommerce",
+    external: false,
   },
   {
     id: 2,
@@ -16,7 +18,8 @@ const projects = [
     tags: ["UI/UX", "Branding", "Figma"],
     image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800",
     gradient: "from-purple-500 to-pink-600",
-    link: null,
+    link: "/rebrand",
+    external: false,
   },
   {
     id: 3,
@@ -24,7 +27,8 @@ const projects = [
     tags: ["React", "TypeScript", "Tailwind"],
     image: "https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&q=80&w=800",
     gradient: "from-primary to-secondary",
-    link: null,
+    link: "/saas",
+    external: false,
   },
   {
     id: 4,
@@ -33,10 +37,13 @@ const projects = [
     image: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80&auto=format&fit=crop",
     gradient: "from-amber-600 to-yellow-500",
     link: "/",
+    external: true,
   },
 ];
 
 export default function Portfolio() {
+  const [, navigate] = useLocation();
+
   return (
     <section id="portfolio" className="py-24 md:py-32 bg-background relative border-t border-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -61,20 +68,17 @@ export default function Portfolio() {
               transition={{ duration: 0.6, delay: index * 0.2 }}
               className="group relative rounded-2xl overflow-hidden bg-card border border-border hover:border-primary/40 transition-all duration-500 flex flex-col h-full"
             >
-              {/* Colored Top Bar */}
               <div className={`h-2 w-full bg-gradient-to-r ${project.gradient}`} />
-              
-              {/* Image Container */}
+
               <div className="relative h-64 overflow-hidden">
                 <div className="absolute inset-0 bg-background/20 group-hover:bg-transparent transition-colors duration-500 z-10" />
-                <img 
-                  src={project.image} 
-                  alt={project.title} 
+                <img
+                  src={project.image}
+                  alt={project.title}
                   className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 ease-out"
                 />
               </div>
 
-              {/* Content */}
               <div className="p-8 flex flex-col flex-grow">
                 <div className="flex flex-wrap gap-2 mb-4">
                   {project.tags.map(tag => (
@@ -84,9 +88,9 @@ export default function Portfolio() {
                   ))}
                 </div>
                 <h4 className="text-2xl font-display font-bold text-foreground mb-4">{project.title}</h4>
-                
+
                 <div className="mt-auto pt-6">
-                  {project.link ? (
+                  {project.external ? (
                     <a
                       href={project.link}
                       target="_blank"
@@ -96,7 +100,10 @@ export default function Portfolio() {
                       View Live Project <ArrowUpRight className="w-4 h-4" />
                     </a>
                   ) : (
-                    <button className="flex items-center gap-2 text-sm font-bold font-sans text-muted-foreground group-hover:text-primary transition-colors">
+                    <button
+                      onClick={() => navigate(project.link)}
+                      className="flex items-center gap-2 text-sm font-bold font-sans text-primary hover:text-white transition-colors"
+                    >
                       View Project <ArrowUpRight className="w-4 h-4" />
                     </button>
                   )}
