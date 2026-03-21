@@ -29,7 +29,7 @@ export default function SaasPage() {
         <span className="text-xl font-black tracking-widest">PULSE<span className="text-emerald-400">HQ</span></span>
         <div className="flex items-center gap-3">
           <button onClick={() => navigate("/saas/cms")} className="text-xs text-white/40 hover:text-emerald-400 border border-white/10 hover:border-emerald-500/30 px-3 py-2 rounded-full transition-colors font-medium">
-            Admin CMS
+            Control Room
           </button>
           <button className="bg-emerald-500 hover:bg-emerald-400 text-black font-black px-5 py-2 rounded-full text-sm transition-colors">
             Start Free Trial

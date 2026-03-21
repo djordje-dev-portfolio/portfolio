@@ -23,7 +23,7 @@ export default function EcommercePage() {
         <span className="text-xl font-bold tracking-widest text-white">LUXE<span className="text-cyan-400">SHOP</span></span>
         <div className="flex items-center gap-3">
           <button onClick={() => navigate("/ecommerce/cms")} className="text-xs text-white/40 hover:text-cyan-400 border border-white/10 hover:border-cyan-500/30 px-3 py-2 rounded-full transition-colors font-medium">
-            Admin CMS
+            Storefront
           </button>
           <button className="flex items-center gap-2 bg-cyan-500 hover:bg-cyan-400 transition-colors text-black font-bold px-4 py-2 rounded-full text-sm">
             <ShoppingCart className="w-4 h-4" /> Cart (0)
