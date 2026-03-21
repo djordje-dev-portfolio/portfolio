@@ -1,12 +1,15 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { Link } from "wouter";
-import { useToast } from "@/hooks/use-toast";
+
+function scrollTo(id: string) {
+  const el = document.querySelector(id);
+  if (el) el.scrollIntoView({ behavior: "smooth" });
+}
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { toast } = useToast();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -15,13 +18,6 @@ export default function Navbar() {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  const handleTalkClick = () => {
-    toast({
-      title: "Opening chat...",
-      description: "Our communication channel will be available shortly.",
-    });
-  };
 
   const navLinks = [
     { name: "HOME", href: "#home" },
@@ -40,7 +36,6 @@ export default function Navbar() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-        {/* Logo */}
         <Link href="/" className="flex items-center gap-3 group cursor-pointer">
           <div className="relative flex items-center justify-center w-10 h-10 border-2 border-primary rounded-lg text-primary font-display font-bold text-xl group-hover:glow-box-cyan transition-all duration-300 bg-background/50 backdrop-blur-sm overflow-hidden">
             <div className="absolute inset-0 bg-primary/10 group-hover:bg-primary/20 transition-colors" />
@@ -52,23 +47,22 @@ export default function Navbar() {
           </div>
         </Link>
 
-        {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
             <a
               key={link.name}
               href={link.href}
-              className="text-sm font-medium text-foreground/80 hover:text-primary transition-colors tracking-wide"
+              onClick={(e) => { e.preventDefault(); scrollTo(link.href); }}
+              className="text-sm font-medium text-foreground/80 hover:text-primary transition-colors tracking-wide cursor-pointer"
             >
               {link.name}
             </a>
           ))}
         </nav>
 
-        {/* CTA Button */}
         <div className="hidden md:block">
           <button
-            onClick={handleTalkClick}
+            onClick={() => scrollTo("#contact")}
             className="px-6 py-2.5 rounded-full bg-primary text-primary-foreground font-semibold text-sm hover:bg-white transition-all duration-300 glow-box-cyan flex items-center gap-2"
           >
             LET'S TALK
@@ -76,7 +70,6 @@ export default function Navbar() {
           </button>
         </div>
 
-        {/* Mobile Menu Toggle */}
         <button
           className="md:hidden text-foreground hover:text-primary transition-colors"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -85,24 +78,20 @@ export default function Navbar() {
         </button>
       </div>
 
-      {/* Mobile Menu */}
       {mobileMenuOpen && (
         <div className="md:hidden absolute top-full left-0 right-0 bg-background/95 backdrop-blur-lg border-b border-primary/20 py-4 flex flex-col items-center gap-6 shadow-2xl">
           {navLinks.map((link) => (
             <a
               key={link.name}
               href={link.href}
-              className="text-lg font-medium text-foreground hover:text-primary transition-colors tracking-wide"
-              onClick={() => setMobileMenuOpen(false)}
+              onClick={(e) => { e.preventDefault(); scrollTo(link.href); setMobileMenuOpen(false); }}
+              className="text-lg font-medium text-foreground hover:text-primary transition-colors tracking-wide cursor-pointer"
             >
               {link.name}
             </a>
           ))}
           <button
-            onClick={() => {
-              handleTalkClick();
-              setMobileMenuOpen(false);
-            }}
+            onClick={() => { scrollTo("#contact"); setMobileMenuOpen(false); }}
             className="mt-2 px-8 py-3 rounded-full bg-primary text-primary-foreground font-semibold text-base glow-box-cyan"
           >
             LET'S TALK &rsaquo;

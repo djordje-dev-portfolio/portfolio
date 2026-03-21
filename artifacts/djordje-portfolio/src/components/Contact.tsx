@@ -42,7 +42,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <p className="text-sm text-muted-foreground font-sans">Email</p>
-                    <a href="mailto:hello@djordjeresolved.com" className="text-foreground font-bold hover:text-primary transition-colors">hello@djordjeresolved.com</a>
+                    <a href="mailto:djordje.milosavljevic89@gmail.com" className="text-foreground font-bold hover:text-primary transition-colors">djordje.milosavljevic89@gmail.com</a>
                   </div>
                 </div>
                 <div className="flex items-center gap-4">
@@ -51,7 +51,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <p className="text-sm text-muted-foreground font-sans">Location</p>
-                    <p className="text-foreground font-bold">Belgrade, Serbia / Remote</p>
+                    <p className="text-foreground font-bold">Loznica / Srbija</p>
                   </div>
                 </div>
               </div>
