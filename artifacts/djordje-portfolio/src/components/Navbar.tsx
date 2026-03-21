@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 
 function scrollTo(id: string) {
   const el = document.querySelector(id);
@@ -19,12 +19,14 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const [, navigate] = useLocation();
+
   const navLinks = [
-    { name: "HOME", href: "#home" },
-    { name: "ABOUT", href: "#about" },
-    { name: "SERVICES", href: "#services" },
-    { name: "PORTFOLIO", href: "#portfolio" },
-    { name: "CONTACT", href: "#contact" },
+    { name: "HOME", href: "#home", scroll: true },
+    { name: "ABOUT", href: "/about", scroll: false },
+    { name: "SERVICES", href: "#services", scroll: true },
+    { name: "PORTFOLIO", href: "#portfolio", scroll: true },
+    { name: "CONTACT", href: "#contact", scroll: true },
   ];
 
   return (
@@ -52,7 +54,11 @@ export default function Navbar() {
             <a
               key={link.name}
               href={link.href}
-              onClick={(e) => { e.preventDefault(); scrollTo(link.href); }}
+              onClick={(e) => {
+                e.preventDefault();
+                if (link.scroll) scrollTo(link.href);
+                else navigate(link.href);
+              }}
               className="text-sm font-medium text-foreground/80 hover:text-primary transition-colors tracking-wide cursor-pointer"
             >
               {link.name}
@@ -84,7 +90,12 @@ export default function Navbar() {
             <a
               key={link.name}
               href={link.href}
-              onClick={(e) => { e.preventDefault(); scrollTo(link.href); setMobileMenuOpen(false); }}
+              onClick={(e) => {
+                e.preventDefault();
+                if (link.scroll) scrollTo(link.href);
+                else navigate(link.href);
+                setMobileMenuOpen(false);
+              }}
               className="text-lg font-medium text-foreground hover:text-primary transition-colors tracking-wide cursor-pointer"
             >
               {link.name}
